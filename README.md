@@ -1,4 +1,4 @@
-# Guide: qBittorrent with Gluetun (Docker Compose)
+# qBittorrent with Gluetun (Docker Compose)
 
 This guide walks you through setting up qBittorrent behind a VPN using Gluetun, based on the Docker Compose stack from [miko/qbittorrent-with-gluetun](https://gitea.miikonet.net/miko/qbittorrent-with-gluetun/src/branch/main).
 
