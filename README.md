@@ -1,6 +1,6 @@
 # qBittorrent with Gluetun (Docker Compose)
 
-This guide walks you through setting up qBittorrent behind a VPN using Gluetun, based on the Docker Compose stack from [miko/qbittorrent-with-gluetun](https://gitea.miikonet.net/miko/qbittorrent-with-gluetun/src/branch/main).
+This guide walks you through setting up qBittorrent behind a VPN using Gluetun, based on the Docker Compose stack from [miikonet/qbittorrent-with-gluetun](https://gitea.miikonet.net/miikonet/qbittorrent-with-gluetun/src/branch/main).
 
 ---
 
@@ -105,7 +105,7 @@ Clone the repository or download the files manually.
 ### Option A: Clone with Git
 
 ```bash
-git clone https://gitea.miikonet.net/miko/qbittorrent-with-gluetun.git
+git clone https://gitea.miikonet.net/miikonet/qbittorrent-with-gluetun.git
 cd qbittorrent-with-gluetun
 ```
 
@@ -129,6 +129,7 @@ The `.env` file holds your personal settings. Docker Compose reads it automatica
 Here is what the file looks like:
 
 ```env
+host_port=
 VPN_SERVICE_PROVIDER=
 WIREGUARD_PRIVATE_KEY=
 SERVER_COUNTRIES=
@@ -138,6 +139,16 @@ TZ=
 ```
 
 ### Variable-by-Variable Guide
+
+#### `host_port`
+
+The host-side port for the qBittorrent Web UI. Compose publishes it as `$host_port:8080` — Gluetun's container port 8080 is the qBittorrent Web UI. There is no default, so set it explicitly (e.g. `8080`); leaving it blank publishes on port `8080` of every interface anyway, but an explicit value is clearer. If another service already owns the port, pick a free one and use it in the browser URL.
+
+Example:
+
+```env
+host_port=8080
+```
 
 #### `VPN_SERVICE_PROVIDER`
 
@@ -283,6 +294,7 @@ TZ=Pacific/Auckland
 Here is a filled-out example for someone in Sydney using Mullvad VPN with a server in Australia:
 
 ```env
+host_port=8080
 VPN_SERVICE_PROVIDER=mullvad
 WIREGUARD_PRIVATE_KEY=your-wireguard-private-key
 SERVER_COUNTRIES=Australia
@@ -939,6 +951,7 @@ Gluetun handles DNS for the containers behind it. It uses DNS over TLS by defaul
 ```
 qbittorrent-with-gluetun/
 ├── .env              # Your personal configuration (DO NOT SHARE)
+├── .env.example      # Variable names with placeholders
 ├── compose.yaml      # Docker Compose stack definition
 ├── LICENSE           # GPL-3.0 licence
 └── README.md         # Repository readme
@@ -962,4 +975,4 @@ qbittorrent-with-gluetun/
 
 ---
 
-*This guide is based on the repository at [gitea.miikonet.net/miko/qbittorrent-with-gluetun](https://gitea.miikonet.net/miko/qbittorrent-with-gluetun/src/branch/main), licenced under GPL-3.0.*
+*This guide is based on the repository at [gitea.miikonet.net/miikonet/qbittorrent-with-gluetun](https://gitea.miikonet.net/miikonet/qbittorrent-with-gluetun/src/branch/main), licenced under GPL-3.0.*
